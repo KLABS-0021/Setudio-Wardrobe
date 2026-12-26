@@ -9,9 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wardrobe">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<script>/* On iPhone and iPad the Home Screen app starts empty, so it must keep the list link: without a manifest, iOS saves the full address. */
-if (/^#l=/.test(location.hash) && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) document.querySelector('link[rel=manifest]').remove();</script>
+<script>/* iPhone and iPad save the full address, with the list in it, only when the page never had a manifest. */
+if (!(/^#l=/.test(location.hash) && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)))) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -28,7 +27,7 @@ if (/^#l=/.test(location.hash) && (/iP(hone|ad|od)/.test(navigator.userAgent) ||
     <div id="tabs" role="group" aria-label="Show team"></div>
     <div id="heads" aria-hidden="true"><span>Size</span><span>Name</span><span class="wide">Colour</span><span>Fitting</span><span class="wide">Status</span></div>
     <ul id="rows"></ul>
-    <div id="empty" hidden><h2>No people yet</h2><p>Add your first person, or open an Excel list someone sent you.</p><button id="open2" class="line">Open an Excel list</button></div>
+    <div id="empty" hidden><h2>No people yet</h2><p>Did you get a list link? Copy it from WhatsApp, then tap the button.</p><button id="paste" class="white big">Paste list link</button><label id="pbox" hidden>Paste the link here<input id="plink" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p id="pmsg" role="alert"></p><button id="open2" class="line">Open an Excel list</button></div>
     <div id="dock"><button id="add" class="red">Add person</button></div>
   </section>
   <form id="ed" autocomplete="off" novalidate>
