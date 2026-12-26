@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Setudio Wardrobe</title>
+<meta name="claude:search" content="A wardrobe list for a music production. Add people, pick shirt sizes, set outfit colours and fitting dates on a calendar, then share a PDF or an Excel file. Black, white and red, for phone, tablet and laptop. Also called a costume fitting tracker or size list.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d8321d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wardrobe">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="Setudio" width="104" height="44">
+  <button id="share" class="white">Share</button>
+  <input id="title" aria-label="Project name" maxlength="60" autocomplete="off">
+  <p id="count"><b></b><span>sizes in</span></p>
+</header>
+<main>
+  <section id="list">
+    <div id="tabs" role="group" aria-label="Show team"></div>
+    <div id="heads" aria-hidden="true"><span>Size</span><span>Name</span><span class="wide">Colour</span><span>Fitting</span><span class="wide">Status</span></div>
+    <ul id="rows"></ul>
+    <div id="empty" hidden><h2>No people yet</h2><p>Add your first person, or open an Excel list someone sent you.</p><button id="open2" class="line">Open an Excel list</button></div>
+    <div id="dock"><button id="add" class="red">Add person</button></div>
+  </section>
+  <form id="ed" autocomplete="off" novalidate>
+    <div class="bar"><button type="button" id="cancel" class="text">Cancel</button><h2 id="who"></h2><button class="red">Save</button></div>
+    <div class="body">
+      <label>Name<input id="f-name" maxlength="60" placeholder="Full name"></label>
+      <p id="err" role="alert"></p>
+      <fieldset><legend>Team</legend><div class="seg" id="f-team"></div></fieldset>
+      <label>Role<input id="f-role" maxlength="80" placeholder="Singer, drums, make-up"></label>
+      <fieldset><legend>Shirt size</legend><div class="sizes" id="f-size"></div></fieldset>
+      <label id="otherbox">Other size<input id="f-other" maxlength="20" placeholder="Kids 8"></label>
+      <label>Outfit colour<input id="f-colour" maxlength="40" placeholder="Leave blank until decided"></label>
+      <fieldset><legend>Fitting</legend><button type="button" id="f-fit"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></button></fieldset>
+      <fieldset><legend>Fitting status</legend><div class="seg" id="f-status"></div></fieldset>
+      <label>Notes<textarea id="f-notes" maxlength="500" rows="3" placeholder="Alterations, shoes, tudung"></textarea></label>
+      <button class="red" id="save2">Save</button>
+      <button type="button" id="del" class="text warn">Delete this person</button>
+    </div>
+  </form>
+  <aside id="pick"><img src="logo.svg" alt="" width="180" height="77"><p>Choose a person to edit,<br>or add someone new.</p><p>Made by Setudio</p></aside>
+</main>
+
+<dialog id="cal" aria-labelledby="calt">
+  <div class="bar"><button id="calback" class="text">Back</button><h2 id="calt"></h2><button id="calclear" class="text">Clear</button></div>
+  <div class="month"><div class="mh"><button id="prev" aria-label="Previous month">&#8249;</button><h3 id="mname"></h3><button id="next" aria-label="Next month">&#8250;</button></div><div id="days"></div></div>
+  <h3>Time</h3><div id="times"></div>
+  <label class="tm">Another time<input id="time" type="time"></label>
+  <button id="calok" class="red big"></button>
+</dialog>
+
+<dialog id="sh" aria-labelledby="sht">
+  <div class="bar"><h2 id="sht">Share the list</h2><button id="shx" class="text">Close</button></div>
+  <button id="pdf" class="card red"><b>Share PDF</b><span>To read or print.</span></button>
+  <button id="xls" class="card white"><b>Send Excel</b><span>To edit. It opens in Excel, or back in this app.</span></button>
+  <p id="shmsg" role="status"></p>
+  <h3>Received a list?</h3>
+  <button id="open1" class="line">Open an Excel list</button>
+  <p class="soft">Your list is saved on this device only. Send the Excel file to share your latest changes.</p>
+  <p class="made">Made by<img src="logo.svg" alt="Setudio" width="150" height="64"></p>
+</dialog>
+
+<dialog id="ask" aria-labelledby="askt"><h2 id="askt"></h2><p id="askp"></p><button id="yes" class="red big"></button><button id="no" class="line"></button></dialog>
+
+<input type="file" id="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
