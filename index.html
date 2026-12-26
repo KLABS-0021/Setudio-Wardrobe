@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Wardrobe">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* On iPhone and iPad the Home Screen app starts empty, so it must keep the list link: without a manifest, iOS saves the full address. */
+if (/^#l=/.test(location.hash) && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) document.querySelector('link[rel=manifest]').remove();</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">

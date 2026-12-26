@@ -28,7 +28,17 @@ const clean = (p) => ({
 });
 const cleanList = (l) => ({ title: String(l?.title || 'New project'), people: (Array.isArray(l?.people) ? l.people : []).map(clean).filter((p) => p.name) });
 let list, tab = 'All', draft = null, before = '', saveFailed = false;
+/* A link can carry a starting list after #l=, so names never sit in the public code. It is used only while this device has no people. */
+const fromLink = () => {
+  const m = /^#l=([\w-]+)$/.exec(location.hash); if (!m) return null;
+  try {
+    const raw = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), lines = new TextDecoder().decode(Uint8Array.from(raw, (c) => c.charCodeAt(0))).split('\n');
+    return { title: lines[0], people: lines.slice(1, 301).map((l) => { const [t, name, role] = l.split('|'); return { team: TEAMS[t], name, role }; }) };
+  } catch { return null; }
+};
 try { const s = localStorage.getItem(KEY); list = cleanList(s ? JSON.parse(s) : window.START); } catch { list = cleanList(window.START); }
+const linked = list.people.length ? null : fromLink();
+if (linked) list = cleanList(linked);
 const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(list)); saveFailed = false; }
   catch { if (!saveFailed) toast('This browser is not saving. Send yourself the Excel file.'); saveFailed = true; }
@@ -272,6 +282,7 @@ $('file').onchange = async () => {
 
 if (history.state?.ed) history.replaceState(null, '');
 draw();
+if (linked) save();
 navigator.storage?.persist?.().catch(() => {});
 if ('serviceWorker' in navigator && !window.START && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

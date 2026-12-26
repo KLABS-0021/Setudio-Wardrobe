@@ -1,5 +1,5 @@
 /* Keeps the app working offline. Raise the number when any file changes. */
-const V = 'wardrobe-1';
+const V = 'wardrobe-2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'logo.svg', 'logo-dark.png', 'icon-192.png', 'manifest.webmanifest',
   'lib/exceljs.min.js', 'lib/jspdf.umd.min.js', 'lib/jspdf.plugin.autotable.min.js',
   'lib/barlow-latin-500-normal.woff2', 'lib/barlow-latin-600-normal.woff2', 'lib/barlow-latin-700-normal.woff2', 'lib/barlow-condensed-latin-700-normal.woff2'];
