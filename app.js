@@ -206,25 +206,51 @@ const makeXlsx = async () => {
 /* Files are made when the Share sheet opens, so the phone's share menu can open straight from the tap. */
 let ready = {}, downloads = null;
 window.claude?.use?.('downloads').then((d) => { downloads = d; }).catch(() => {});
-const send = async (kind) => {
-  $('shmsg').textContent = '';
+const send = async (kind, msg) => {
+  msg.textContent = '';
   let f;
-  try { f = await ready[kind]; } catch { $('shmsg').textContent = 'The file could not be made. Check your internet, then open Share again.'; return; }
+  try { f = await ready[kind]; } catch { msg.textContent = 'The file could not be made. Check your internet, then open Share again.'; return; }
   try { if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: list.title }); return; } }
   catch (e) { if (e.name === 'AbortError') return; }
   try {
     if (downloads) await downloads.save({ filename: f.name, data: f });
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
-    $('shmsg').textContent = `${f.name} is in your downloads. Attach it in WhatsApp or email.`;
-  } catch { $('shmsg').textContent = 'The file was not saved. Try again.'; }
+    msg.textContent = `${f.name} is in your downloads. Attach it in WhatsApp or email.`;
+  } catch { msg.textContent = 'The file was not saved. Try again.'; }
 };
+/* ---------- PDF preview: draws the finished file itself, page by page ---------- */
+let turn = 0;
+const preview = async () => {
+  const me = ++turn, box = $('pages'), msg = $('pvmsg');
+  box.replaceChildren(); box.classList.remove('zoom'); $('pvz').setAttribute('aria-pressed', false); $('pvok').disabled = true; $('pvt').textContent = 'Check the PDF'; msg.textContent = 'Making the preview…'; $('pv').showModal();
+  let f, doc;
+  try { f = await ready.pdf; } catch { if (me === turn) msg.textContent = 'The PDF could not be made. Check your internet, then open Share again.'; return; }
+  if (me !== turn) return; $('pvok').disabled = false;
+  try {
+    await lib('pdf.min.js');
+    const js = window.pdfjsLib; js.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
+    doc = await js.getDocument({ data: await f.arrayBuffer(), isEvalSupported: false, useSystemFonts: false, standardFontDataUrl: new URL('lib/fonts/', document.baseURI).href }).promise;
+    for (let i = 1; i <= doc.numPages && me === turn; i++) {
+      const page = await doc.getPage(i), v = page.getViewport({ scale: 1 }), c = document.createElement('canvas');
+      const view = page.getViewport({ scale: Math.min(1700, 780 * (devicePixelRatio || 1)) / v.width });
+      c.width = view.width; c.height = view.height; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `Page ${i} of ${doc.numPages}`);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
+      if (me === turn) box.append(c);
+    }
+    if (me === turn) { msg.textContent = ''; $('pvt').textContent = `Check the PDF, ${doc.numPages} ${doc.numPages === 1 ? 'page' : 'pages'}`; }
+  } catch { if (me === turn) msg.textContent = 'The preview did not load, but the PDF is ready. You can still send it.'; }
+  finally { doc?.destroy(); }
+};
+$('pvz').onclick = () => { const on = $('pages').classList.toggle('zoom'); $('pvz').setAttribute('aria-pressed', on); };
+$('pvok').onclick = () => send('pdf', $('pvmsg')); $('pvx').onclick = () => $('pv').close();
+$('pv').onclose = () => { turn++; $('pages').replaceChildren(); };
 $('share').onclick = () => {
   if (draft && changed() && draft.name.trim()) commit(true);
   if (!list.people.length) { $('pdf').disabled = $('xls').disabled = true; ready = {}; }
   else { $('pdf').disabled = $('xls').disabled = false; ready = { pdf: makePdf(), xls: makeXlsx() }; for (const k in ready) ready[k].catch(() => {}); }
   $('shmsg').textContent = list.people.length ? '' : 'Add a person first.'; $('sh').showModal();
 };
-$('pdf').onclick = () => send('pdf'); $('xls').onclick = () => send('xls'); $('shx').onclick = () => $('sh').close();
+$('pdf').onclick = () => preview(); $('xls').onclick = () => send('xls', $('shmsg')); $('shx').onclick = () => $('sh').close();
 
 /* ---------- open an Excel list ---------- */
 const text = (v) => {

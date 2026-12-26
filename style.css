@@ -60,3 +60,7 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;gap:24px;padding-inlin
 @media(max-height:560px) and (min-width:560px){body{overflow:auto;height:auto}main{overflow:visible}#list{overflow:visible}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #empty label{width:100%;text-align:left}#pmsg:empty{display:none}#empty #pmsg{color:#ffb3a4;font-weight:600}
+#pv{width:min(760px,calc(100vw - 20px));height:calc(100dvh - 20px - var(--st));overflow:hidden}#pv[open]{grid-template-rows:auto minmax(0,1fr) auto auto}
+#pages{overflow:auto;border-radius:14px;background:#4a4d57;padding:8px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}#pages canvas{display:block;width:100%;height:auto;flex:none;background:#fff}#pages.zoom canvas{width:210%}
+#pvz{border-radius:23px;padding:0 14px}#pvmsg{font-weight:600}#pvmsg:empty{display:none}
+@media(max-width:759px){#pv{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:calc(8px + var(--st)) 10px calc(12px + var(--sb))}#pv .bar h2{font-size:22px}}

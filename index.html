@@ -60,13 +60,20 @@ if (!(/^#l=/.test(location.hash) && (/iP(hone|ad|od)/.test(navigator.userAgent) 
 
 <dialog id="sh" aria-labelledby="sht">
   <div class="bar"><h2 id="sht">Share the list</h2><button id="shx" class="text">Close</button></div>
-  <button id="pdf" class="card red"><b>Share PDF</b><span>To read or print.</span></button>
+  <button id="pdf" class="card red"><b>Share PDF</b><span>To read or print. You see a preview before you send it.</span></button>
   <button id="xls" class="card white"><b>Send Excel</b><span>To edit. It opens in Excel, or back in this app.</span></button>
   <p id="shmsg" role="status"></p>
   <h3>Received a list?</h3>
   <button id="open1" class="line">Open an Excel list</button>
   <p class="soft">Your list is saved on this device only. Send the Excel file to share your latest changes.</p>
   <p class="made">Made by<img src="logo.svg" alt="Setudio" width="150" height="64"></p>
+</dialog>
+
+<dialog id="pv" aria-labelledby="pvt">
+  <div class="bar"><button id="pvx" class="text">Back</button><h2 id="pvt">Check the PDF</h2><button id="pvz" class="text" aria-pressed="false">Zoom</button></div>
+  <div id="pages" tabindex="0" aria-label="PDF pages"></div>
+  <p id="pvmsg" role="status"></p>
+  <button id="pvok" class="red big">Send PDF</button>
 </dialog>
 
 <dialog id="ask" aria-labelledby="askt"><h2 id="askt"></h2><p id="askp"></p><button id="yes" class="red big"></button><button id="no" class="line"></button></dialog>
